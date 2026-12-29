@@ -11,11 +11,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 /* ===== Значения по умолчанию ===== */
 define( 'WPMR_CITY_VIEWBOX', '69.05,54.82,69.22,54.95' );
-define( 'WPMR_CITY_MAXBOUNDS', '[[54.82,69.05],[54.95,69.22]]' );
-define( 'WPMR_CITY_CENTER', '[54.8668,69.1335]' );
+define( 'WPMR_CITY_MAXBOUNDS', '[[54.86,69.14],[54.86,69.14]]' );
+define( 'WPMR_CITY_CENTER', '[54.862957,69.141873]' );
 define( 'WPMR_CITY_MIN_ZOOM', '10' );
-define( 'WPMR_DEFAULT_ADDRESS', 'Петропавловск, улица Павла Васильева, 44' );
-define( 'WPMR_DEFAULT_LABEL', '🏫 Школа №1 им. Мурата Айтхожина' );
+define( 'WPMR_DEFAULT_ADDRESS', 'Петропавловск, улица Вианима Кошукова, 17' );
+define( 'WPMR_DEFAULT_LABEL', '🏫 КГУ Общеобразовательная школа №32 им.Сабита Муканова' );
 define( 'WPMR_DEFAULT_LAT', 54.862957 );
 define( 'WPMR_DEFAULT_LNG', 69.144873 );
 
@@ -140,7 +140,7 @@ function wpmr_geocode_address( string $address ): ?array {
     ] );
     $response = wp_remote_get( $url, [
         'timeout' => 10,
-        'headers' => [ 'User-Agent' => 'WordPress-Map-Plugin/2.0 (petropavlovsk.sh1@gmail.com)', 'Accept-Language' => 'ru' ],
+        'headers' => [ 'User-Agent' => 'WordPress-Map-Plugin/2.0 (school32-cko@sqo.gov.kz) 'Accept-Language' => 'ru' ],
     ] );
     if ( is_wp_error( $response ) ) return null;
     if ( 200 !== wp_remote_retrieve_response_code( $response ) ) return null;
